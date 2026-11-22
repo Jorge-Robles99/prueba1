@@ -1,102 +1,88 @@
-# Clínica Veterinaria ConSentidos
+# Portafolios del grupo 4GS122
 
-Proyecto de ejemplo del Módulo I de **Desarrollo de Software V**.
-Es el hilo conductor de las Unidades 1 y 2: sobre este sitio se practica
-cada comando de Git.
+**Desarrollo de Software V (8400)** · II Semestre 2026
+Prof. José Peralta B. · Universidad Tecnológica de Panamá, Centro Regional de Veraguas
 
-El sitio funciona: abre `index.html` en el navegador y verás la lista de
-servicios generada por JavaScript.
+Directorio del grupo: una sola página que enlaza el portafolio de cada
+estudiante. Es la puerta de entrada al trabajo del semestre.
 
-## Dónde colocarlo
+Publicado en:
 
-Copia la carpeta `consentidos` en:
+```
+https://joseperaltab-utp-fisc.github.io/2026ii-dsv-directorio-4gs122/
+```
 
-    D:\DSV_Ejemplos\consentidos
+---
 
-Esta ruta se usa en todos los ejemplos de la Unidad 2. Si eliges otra,
-recuerda ajustar los comandos `cd`.
+## Si eres estudiante
+
+**Tu línea ya está creada**, con tu número y tu nombre. No la escribas de nuevo
+ni la muevas de sitio: lo único que tienes que cambiar son **tus dos enlaces**.
+
+### 1. Localiza tu ficha
+
+En `docs/index.html`, busca tu código. Por ejemplo, el número 07:
+
+```html
+<article>
+  <p class="codigo">4GS122-07</p>
+  <h3>Nombre Apellido</h3>
+  <ul class="enlaces">
+    <li><a href="#">Página personal</a></li>
+    <li><a href="#">Prácticas y laboratorios</a></li>
+  </ul>
+</article>
+```
+
+### 2. Cambia los dos `href`
+
+Sustituye cada `#` por la dirección correspondiente de tu portafolio:
+
+```html
+    <li><a href="https://TU-USUARIO.github.io/TU-REPOSITORIO/">Página personal</a></li>
+    <li><a href="https://TU-USUARIO.github.io/TU-REPOSITORIO/modulos/">Prácticas y laboratorios</a></li>
+```
+
+El primero lleva a tu página personal; el segundo, al índice de tus entregas.
+**No toques nada más del archivo**, ni la ficha de ningún compañero.
+
+### 3. Entrega el cambio
+
+```bash
+git switch -c 4gs122-07
+git add docs/index.html
+git commit -m "Agrega el portafolio de 4GS122-07"
+git push -u origin 4gs122-07
+```
+
+Y abre un *pull request* desde GitHub.
+
+### Por qué así
+
+Si cada uno inserta su línea donde quiere, veinte personas editan la misma zona
+del archivo y Git no puede fusionar sin conflictos. Con la lista ya creada, cada
+quien modifica dos atributos de **su** línea y las fusiones son automáticas.
+
+---
+
+## Cómo se lee la página
+
+| Elemento | Qué significa |
+| --- | --- |
+| Ficha con borde ámbar | El ejemplo resuelto: así debe quedar la tuya. |
+| Enlaces con borde punteado | Esa entrada todavía apunta a `#`: sin publicar. |
+| Enlace **Página personal** | La portada del portafolio del estudiante. |
+| Enlace **Prácticas y laboratorios** | El índice de sus entregas por módulo. |
+| Un enlace que da **404** | La dirección está puesta pero la página no existe. |
 
 ## Estructura
 
-    consentidos\
-    ├── index.html            22 líneas
-    ├── README.md
-    ├── .gitignore
-    └── assets\
-        ├── css\estilos.css   54 líneas
-        ├── js\app.js         40 líneas
-        └── img\logo.svg
-
-El paquete **no incluye** la carpeta `.git`. Eso es deliberado: el primer
-ejercicio de la Unidad 2 es crear el repositorio tú mismo con `git init`.
-
-## Las cuatro versiones del ejemplo
-
-La guía construye el historial en cuatro pasos. Este paquete corresponde al
-estado previo a la versión 1.
-
-| Versión | Qué se hace | Mensaje de confirmación |
-|---|---|---|
-| 1 | Registrar el sitio tal como viene en este paquete | `feat: crear estructura inicial del sitio de ConSentidos` |
-| 2 | Agregar la sección de horarios de atención a `index.html` | `feat: agregar seccion de horarios de atencion` |
-| 3 | Sustituir `innerHTML = ""` por un bucle en `app.js` | `refactor: vaciar la lista sin reasignar innerHTML` |
-| 4 | Insertar el logotipo en el encabezado de `index.html` | `feat: mostrar el logotipo en el encabezado` |
-
-`logo.svg` ya está en la carpeta pero todavía no se usa en el HTML: la
-versión 4 consiste precisamente en insertarlo.
-
-### Versión 2 — sección de horarios
-
-Dentro de `<main>`, después de la sección de servicios:
-
-```html
-    <section class="horarios">
-      <h2>Horarios de atención</h2>
-      <p>Lunes a viernes: 8:00 a. m. a 6:00 p. m.</p>
-      <p>Sábados: 8:00 a. m. a 12:00 m.</p>
-      <p>Domingos y feriados: solo urgencias</p>
-    </section>
 ```
-
-`index.html` pasa de 22 a 28 líneas.
-
-### Versión 3 — el ejemplo de instantánea y diferencia
-
-En `app.js`, dentro de `mostrarServicios`, se reemplaza esta línea:
-
-```js
-  contenedor.innerHTML = "";
+2026ii-dsv-directorio-4gs122/
+├── README.md
+├── .gitattributes          ← finales de línea LF: evita conflictos falsos
+├── .gitignore
+└── docs/                   ← lo que publica GitHub Pages
+    ├── index.html          ← la lista del grupo
+    └── assets/css/directorio.css
 ```
-
-por estas tres:
-
-```js
-  while (contenedor.firstChild) {
-    contenedor.removeChild(contenedor.firstChild);
-  }
-```
-
-`app.js` pasa de 40 a 42 líneas. `git diff --stat` reporta exactamente
-**3 inserciones y 1 eliminación**, que es el caso numérico que analiza la
-Unidad 1 al distinguir instantánea de diferencia.
-
-En ese punto el proyecto suma 124 líneas: 28 en `index.html`, 54 en
-`estilos.css` y 42 en `app.js`.
-
-### Versión 4 — el logotipo
-
-En el encabezado de `index.html`, antes del `<h1>`:
-
-```html
-    <img src="assets/img/logo.svg" alt="Logotipo de ConSentidos" class="logo">
-```
-
-La regla `.logo` ya está en `estilos.css`, así que no hace falta tocar la
-hoja de estilos.
-
-## Nota sobre .gitignore
-
-Viene preparado para un proyecto web e incluye las exclusiones que también
-usa el laboratorio del módulo: la carpeta de configuración del editor, los
-archivos de espacio de trabajo, las dependencias, los compilados y los
-archivos que genera el sistema operativo.
